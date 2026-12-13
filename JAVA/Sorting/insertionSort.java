@@ -1,25 +1,24 @@
-package Sorting;
-
-import java.util.Arrays;
-
 public class insertionSort {
     public static void main(String[] args) {
-    int[] nums = {7,1,3,5,4};
-    nums = insertionSort(nums);
-    System.out.println(Arrays.toString(nums));
+        int[] arr = { 5, 3, 8, 2, 1 };
+
+        sortInsertion(arr);
     }
-    
-    static int[] insertionSort(int[] arr){
-        for(int i=1; i<arr.length; i++){
-            if(arr[i] < arr[i-1]){
-                // +
+
+    public static void sortInsertion(int[] array) {
+
+        for (int i = 1; i < array.length; i++) {
+            int key = array[i];
+            int j = i - 1;
+            while (j >= 0 && array[j] > key) {
+                array[j + 1] = array[j];
+                j--;
             }
+            array[j + 1] = key;
         }
 
-        return arr;
+        for (int i : array) {
+            System.out.print(i + ",");
+        }
     }
-
-
 }
-
-
